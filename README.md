@@ -22,3 +22,10 @@ HSTS headers are often parsed ad hoc, and the resulting code tends to conflate "
 ## Edge cases
 
 Directive names are matched case-insensitively, and surrounding whitespace is trimmed.  Unknown directives are ignored.  If `max-age` appears more than once, the last occurrence wins.  A `max-age` with a leading plus sign is accepted because Python's `int()` accepts it; this is documented behaviour rather than an accident.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
